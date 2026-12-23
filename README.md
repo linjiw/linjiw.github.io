@@ -7,7 +7,8 @@ locomotion, and embodied AI.
 
 ## Site views
 
-- `/` — interactive **linji OS** front door
+- `/` — playable resume, the front door
+- `/os/` — interactive **linji OS**
 - `/canvas/` — spatial research map
 - `/classic/` — conventional academic portfolio
 - `/publications/` — complete robotics publication list
@@ -20,7 +21,8 @@ locomotion, and embodied AI.
 - Web CV: `assets/json/resume.json`
 - Résumé PDF source: `resume.tex`
 - Classic biography: `_pages/about.md`
-- Interactive homepage: `_pages/os.html`
+- Front door: `_pages/arena.html` and `assets/arena/` (output of a separate build; do not edit)
+- linji OS: `_pages/os.html`
 
 Quantitative research claims must be traceable to a paper or official result.
 See `CLAUDE.md` for the content and authorship rules.

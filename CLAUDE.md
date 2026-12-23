@@ -24,18 +24,21 @@ Deployment is automatic via GitHub Actions on push to `main`
 
 ## Content architecture — one source of truth per artifact
 
-**Three "worlds", one site.** The front door (`/`) is the interactive **linji
-OS** page (`_pages/os.html`); the conventional al-folio academic site lives at
-`/classic/` (`_pages/about.md`); the infinite research map is `/canvas/`. A
-A bottom-center pill (`_includes/world_nav.liquid`) switches between them in
-order **01 os · 02 canvas · 03 classic**. It floats on the OS and canvas views
-and sits beneath the footer in the classic view. Old `/os/` links redirect to
-`/` (`_pages/os_redirect.md`). The al-folio navbar (brand + About link) points
-at `/classic/`, not `/`.
+**Four "worlds", one site.** The front door (`/`) is the playable resume
+(`_pages/arena.html` + `assets/arena/`). Both are the output of a separate
+build, copied in whole: never edit them by hand. **linji OS** (`_pages/os.html`) is at
+`/os/`, the infinite research map at `/canvas/`, and the conventional al-folio
+site at `/classic/` (`_pages/about.md`). A bottom-center pill
+(`_includes/world_nav.liquid`) switches between them in order **01 arena · 02 os
+· 03 canvas · 04 classic**. It floats on the OS and canvas views and sits
+beneath the footer in the classic view; the arena page links to the other three
+from its own footer. The al-folio navbar (brand + About link) points at
+`/classic/`, not `/`.
 
 | Artifact | Source of truth | Renders as |
 |---|---|---|
-| Front door (OS) | `_pages/os.html` | / (layout: none; has its own SEO/OG/JSON-LD) |
+| Front door (arena) | `_pages/arena.html` + `assets/arena/` (copied build output, do not edit) | / (layout: none; has its own SEO/OG/JSON-LD) |
+| linji OS | `_pages/os.html` | /os/ (layout: none; has its own SEO/OG/JSON-LD) |
 | Publications | `_bibliography/papers.bib` | /publications/, classic selected papers |
 | Site CV | `assets/json/resume.json` | /cv/ (via `_layouts/cv.liquid`) |
 | PDF resume | `resume.tex` | `assets/pdf/resume.pdf` (built by CI) |

@@ -18,11 +18,19 @@ ninja.data = [
     },
   },
   {
+    id: "nav-arena",
+    title: "arena: walk a robot through the resume",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ '/' | relative_url }}";
+    },
+  },
+  {
     id: "nav-os",
     title: "linji OS",
     section: "Navigation",
     handler: () => {
-      window.location.href = "{{ '/' | relative_url }}";
+      window.location.href = "{{ '/os/' | relative_url }}";
     },
   },
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}

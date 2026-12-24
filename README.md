@@ -11,7 +11,6 @@ methods that adapt to the robot.
 - `/cv/`: the resume, also as [a one-page PDF](https://linjiw.github.io/assets/pdf/resume.pdf)
   and [a two-page CV](https://linjiw.github.io/assets/pdf/cv.pdf)
 - `/os/` and `/canvas/`: earlier front pages
-- `/kimonav/` and `/research/program/`: research notebooks
 - `/assets/papers.bib`: the papers as BibTeX, without the LUCID preprint
 
 Older addresses lead to the place that replaced them.

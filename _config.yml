@@ -227,6 +227,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "kimonav"
+    values:
+      sitemap: false
+  - scope:
       path: "news"
     values:
       sitemap: false
@@ -236,6 +240,10 @@ defaults:
       sitemap: false
   - scope:
       path: "publications"
+    values:
+      sitemap: false
+  - scope:
+      path: "research/program"
     values:
       sitemap: false
 
@@ -248,8 +256,8 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # disable JS compression - uglifier doesn't support ES6
-  # The output of the separate build and the published research data are served byte for byte.
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/kimonav/*", "assets/research-program/*", "assets/arena/*", "assets/sheet/*", "lucid-review/*"]
+  # The output of the separate build is served byte for byte.
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/research-program/*", "assets/arena/*", "assets/sheet/*", "lucid-review/*"]
 
 # -----------------------------------------------------------------------------
 # Jekyll Archives

@@ -31,10 +31,8 @@ would no longer say the same.
 | `/404.html` | `404.html`, `assets/sheet/<hash>/` | separate build |
 | `/assets/pdf/resume.pdf` (one page), `/assets/pdf/cv.pdf` (two) | same path | separate build |
 | `/assets/papers.bib` | same path, made from `_bibliography/papers.bib` | separate build |
-| old addresses | `blog/`, `classic/`, `news/`, `projects/`, `publications/`: one small page each that leads to the new address | separate build |
+| old addresses | `blog/`, `classic/`, `kimonav/`, `news/`, `projects/`, `publications/`, `research/program/`: one small page each that leads to the new address | separate build |
 | `/os/`, `/canvas/` | `_pages/os.html`, `_pages/canvas.html` | by hand, here |
-| `/kimonav/` and 13 sub-pages | `_pages/kimonav*.html`, `assets/kimonav/` | by hand, here |
-| `/research/program/` | `_data/research_program.json`, `_pages/research-program.html`, `assets/research-program/` | by hand, here |
 | `/blog/2025/zelda-claude-code/` | `_posts/`, with the al-folio layouts | by hand, here |
 | `/feed.xml`, `/sitemap.xml` | `feed.xml`, jekyll-sitemap | Jekyll |
 

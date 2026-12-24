@@ -1,0 +1,8 @@
+.n-page { display: flex; flex-direction: column; min-height: 100vh; }
+.n-page > .s-sheet { flex: 1; width: 100%; grid-template-rows: minmax(0, auto); --s-last: 0rem; --s-start: calc(var(--s-bar) + 3.25rem); }
+.n-page > .s-foot { width: 100%; }
+.n-page .s-words { display: flex; flex-direction: column; justify-content: space-between; }
+.n-page .s-opening { padding-bottom: 5rem; }
+.n-page :is(.s-walker, .s-walker::before) { animation: none; }
+.n-page .s-mail { margin: 0; }
+@media (max-width: 68.6875em) { .n-page .s-words { justify-content: flex-start; } .n-page .s-opening { padding-bottom: 1.5rem; } }

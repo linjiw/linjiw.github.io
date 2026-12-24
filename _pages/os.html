@@ -52,7 +52,6 @@ nav: false
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/world-nav.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/embodied-loop.css' | relative_url }}">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -80,7 +79,6 @@ body {
   background: var(--cream);
   color: var(--ink);
 }
-.world-nav--os { bottom: 4px; }
 .sr-only {
   position: absolute !important;
   width: 1px !important;
@@ -263,8 +261,6 @@ body {
 .hero-position a:hover { color: #fff; background: var(--blue-deep); }
 .desktop-revealed .hero-skip, .desktop-revealed .hero-position { display: none; }
 .hero-cta {
-  /* Keep the launch target comfortably above the persistent world switcher,
-     including short laptop viewports. */
   margin-top: -4px;
   padding: 0;
   border: 0;
@@ -842,8 +838,8 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
 <noscript>
   <div style="max-width:640px;margin:80px auto;padding:0 24px;font-family:Georgia,serif;color:#1a1a2e;">
     <h2 style="font-size:28px;margin-bottom:12px;">Linji (Joey) Wang</h2>
-    <p style="font-size:15px;line-height:1.7;color:#4a4a5a;">AI robotics engineer and Computer Science Ph.D. researcher at George Mason University's RobotiXX Lab, developing automatic curriculum-learning and reinforcement-learning systems for embodied robots. First author on GACL, co-first author on Reward Training Wheels, and co-author of current work in humanoid locomotion benchmarking.</p>
-    <p style="margin-top:20px;font-size:15px;"><a href="{{ '/classic/' | relative_url }}" style="color:#1e5ba8;">Enter the site →</a></p>
+    <p style="font-size:15px;line-height:1.7;color:#4a4a5a;">AI robotics engineer and Computer Science Ph.D. researcher at George Mason University's RobotiXX Lab, developing automatic curriculum-learning and reinforcement-learning systems for embodied robots. First author on GACL, co-first author with Tong Xu on Reward Training Wheels, and co-author of current work in humanoid locomotion benchmarking.</p>
+    <p style="margin-top:20px;font-size:15px;"><a href="{{ '/' | relative_url }}" style="color:#1e5ba8;">To the first page →</a></p>
   </div>
 </noscript>
 
@@ -852,15 +848,15 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
 <main id="portfolioExperience">
 <h1 class="sr-only">Linji Wang — AI robotics engineer specializing in curriculum learning and embodied reinforcement learning</h1>
 
-<!-- the conventional recruiter view is always one click away -->
-<a class="hero-skip" href="{{ '/classic/' | relative_url }}">open classic →</a>
+<!-- the first page is always one click away -->
+<a class="hero-skip" href="{{ '/' | relative_url }}">first page →</a>
 <aside class="hero-position" aria-label="Professional focus and quick links">
   <strong>AI robotics engineer</strong>
   <span>automatic curriculum learning · deep RL · embodied agents</span>
   <nav aria-label="Quick links">
-    <a href="{{ '/classic/' | relative_url }}">recruiter brief</a>
-    <a href="{{ '/research/' | relative_url }}">research story</a>
-    <a href="{{ '/assets/pdf/resume.pdf' | relative_url }}">one-page resume</a>
+    <a href="{{ '/research/' | relative_url }}">research</a>
+    <a href="{{ '/research/#papers' | relative_url }}">papers</a>
+    <a href="{{ '/cv/' | relative_url }}">one-page resume</a>
   </nav>
 </aside>
 
@@ -901,7 +897,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
     <a class="mb-item" href="#experience">Experience</a>
     <a class="mb-item" href="#now">Now</a>
     <a class="mb-item" href="{{ '/assets/pdf/resume.pdf' | relative_url }}" target="_blank" rel="noopener">Resume</a>
-    <a class="mb-exit" href="{{ '/classic/' | relative_url }}">↩ classic</a>
+    <a class="mb-exit" href="{{ '/' | relative_url }}">↩ first page</a>
     <span class="mb-clock" id="mbClock">--:--</span>
   </div>
 
@@ -949,7 +945,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
         <div class="dicon-art folder"></div>
         <div class="dicon-label">Say Hi</div>
       </div>
-      <div class="dicon" data-href="{{ '/publications/' | relative_url }}" style="top:306px;right:124px;">
+      <div class="dicon" data-href="{{ '/research/#papers' | relative_url }}" style="top:306px;right:124px;">
         <div class="dicon-art app">📚</div>
         <div class="dicon-label">publications</div>
       </div>
@@ -968,7 +964,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
           <p class="start-sub">Computer Science Ph.D. researcher at George Mason's RobotiXX Lab, studying how a teacher can adapt tasks, rewards, and simulation conditions to the robot learning them.</p>
           <div class="start-proof">
             <div><strong>2</strong><span>first / co-first IROS 2025 papers</span></div>
-            <div><strong>5/5</strong><span>RTW physical trials vs 2/5 baseline</span></div>
+            <div><strong>5 of 5</strong><span>physical RTW trials vs 2 of 5 for expert-designed rewards</span></div>
             <div><strong>348</strong><span>humanoid trajectories across 145 scenes</span></div>
           </div>
           <div class="start-routes">
@@ -978,7 +974,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
             <a class="start-route" href="{{ '/research/' | relative_url }}">
               <span>RESEARCH STORY</span><strong>Tasks, rewards, and sim-to-real curricula →</strong>
             </a>
-            <a class="start-route" href="{{ '/publications/' | relative_url }}">
+            <a class="start-route" href="{{ '/research/#papers' | relative_url }}">
               <span>EVIDENCE</span><strong>Methods, papers, and exact results →</strong>
             </a>
             <a class="start-route" href="mailto:joewwang@outlook.com">
@@ -998,12 +994,12 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
           <img class="paper-fig" src="{{ '/assets/img/projects/gacl_framework.jpg' | relative_url }}" alt="GACL framework" loading="lazy">
           <p class="paper-what">A teacher generates training tasks from online learner performance while grounding the curriculum in limited reference samples from the target task distribution.</p>
           <ul class="paper-results">
-            <li>+6.8% success — wheeled navigation in constrained environments</li>
-            <li>+6.1% success — quadruped locomotion in confined 3D spaces</li>
+            <li>Simulation, wheeled navigation: 81.9% success vs 76.7% for CLUTR</li>
+            <li>Simulation, quadruped: 79.2% success vs 74.7% for CLUTR</li>
           </ul>
           <div class="paper-links">
             <a href="https://arxiv.org/abs/2508.02988" target="_blank" rel="noopener">arXiv</a>
-            <a href="{{ '/projects/1_project/' | relative_url }}">project page</a>
+            <a href="{{ '/research/#gacl' | relative_url }}">method and results</a>
           </div>
         </div>
       </div>
@@ -1012,18 +1008,18 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
     <template id="win-rtw">
       <div class="os-window" data-title="RTW — IROS 2025">
         <div class="os-body">
-          <span class="paper-venue">IROS 2025 · CO-FIRST AUTHOR</span>
+          <span class="paper-venue">IROS 2025 · CO-FIRST AUTHOR WITH TONG XU</span>
           <div class="paper-title">Reward Training Wheels: Adaptive Auxiliary Rewards for Robotics Reinforcement Learning</div>
           <div class="paper-authors"><b>Linji Wang</b>, Tong Xu, Yuanjie Lu, Xuesu Xiao</div>
           <img class="paper-fig" src="{{ '/assets/img/projects/rtw_framework.jpg' | relative_url }}" alt="RTW framework" loading="lazy">
           <p class="paper-what">A teacher re-weights auxiliary rewards as the robot's proficiency grows — training wheels that fade away on their own.</p>
           <ul class="paper-results">
-            <li>Simulation: +122.62% off-road mobility; same threshold 3× faster</li>
-            <li>Physical: 5/5 trials vs 2/5 for expert-designed rewards</li>
+            <li>Physical 1/10-scale vehicle: 5 of 5 trials vs 2 of 5 for fixed expert-designed rewards</li>
+            <li>Simulation, off-road: 76.7% success vs 34.4% for fixed expert-designed rewards</li>
           </ul>
           <div class="paper-links">
             <a href="https://arxiv.org/abs/2503.15724" target="_blank" rel="noopener">arXiv</a>
-            <a href="{{ '/projects/1_project/' | relative_url }}">project page</a>
+            <a href="{{ '/research/#rtw' | relative_url }}">method and results</a>
           </div>
         </div>
       </div>
@@ -1043,7 +1039,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
           </ul>
           <div class="paper-links">
             <a href="https://arxiv.org/abs/2503.20521" target="_blank" rel="noopener">arXiv</a>
-            <a href="{{ '/projects/2_project/' | relative_url }}">project page</a>
+            <a href="{{ '/research/#ddp' | relative_url }}">paper entry</a>
           </div>
         </div>
       </div>
@@ -1062,7 +1058,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
           </ul>
           <div class="paper-links">
             <a href="https://arxiv.org/abs/2603.05993" target="_blank" rel="noopener">arXiv</a>
-            <a href="{{ '/projects/4_project/' | relative_url }}">project page</a>
+            <a href="{{ '/#clutter' | relative_url }}">on the first page</a>
           </div>
         </div>
       </div>
@@ -1075,19 +1071,19 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
             <div class="folder-icon-art" data-ext=".html"></div>
             <div class="folder-icon-label">KimoNav research</div>
           </a>
-          <a class="folder-icon" href="{{ '/projects/1_project/' | relative_url }}">
+          <a class="folder-icon" href="{{ '/research/' | relative_url }}">
             <div class="folder-icon-art" data-ext=".html"></div>
             <div class="folder-icon-label">curriculum &amp; rewards</div>
           </a>
-          <a class="folder-icon" href="{{ '/projects/2_project/' | relative_url }}">
+          <a class="folder-icon" href="{{ '/research/#ddp' | relative_url }}">
             <div class="folder-icon-art" data-ext=".html"></div>
             <div class="folder-icon-label">dynamics planning</div>
           </a>
-          <a class="folder-icon" href="{{ '/projects/3_project/' | relative_url }}">
+          <a class="folder-icon" href="{{ '/research/#ii-nvm' | relative_url }}">
             <div class="folder-icon-art" data-ext=".html"></div>
             <div class="folder-icon-label">SLAM mapping</div>
           </a>
-          <a class="folder-icon" href="{{ '/projects/4_project/' | relative_url }}">
+          <a class="folder-icon" href="{{ '/#clutter' | relative_url }}">
             <div class="folder-icon-art" data-ext=".html"></div>
             <div class="folder-icon-label">humanoid locomotion</div>
           </a>
@@ -1155,35 +1151,35 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
       <div class="section-label">ls research/</div>
       <a class="os-card" href="/research/program/"><div class="card-title">Research program · September 21, 2026 →</div><div class="card-sub">18 research tracks: clear problems, methods, evidence, limitations and next experiments.</div></a>
       <h2 class="section-heading">A better teacher for robot learning</h2>
-      <a class="os-card" href="{{ '/research/' | relative_url }}"><div class="card-title">Explore my Ph.D. research story →</div><div class="card-sub">Animated explanations of GACL, Reward Training Wheels, and LUCID: adapt tasks, rewards, and training conditions to the student.</div></a>
-      <a class="os-card" href="{{ '/projects/1_project/' | relative_url }}">
+      <a class="os-card" href="{{ '/research/' | relative_url }}"><div class="card-title">One idea, three methods →</div><div class="card-sub">GACL, Reward Training Wheels, and LUCID: adapt tasks, rewards, and training conditions to the student.</div></a>
+      <a class="os-card" href="{{ '/research/#gacl' | relative_url }}">
         <span class="big-num">01</span>
         <span class="role-chip">FIRST AUTHOR · IROS 2025</span>
         <div class="card-title">Adaptive curricula (GACL)</div>
         <div class="card-sub">a teacher that picks the next training task from live learner performance while staying grounded in the target distribution</div>
-        <div class="card-evidence">+6.8% wheeled navigation · +6.1% quadruped locomotion</div>
+        <div class="card-evidence">simulation: 81.9% success vs 76.7% for CLUTR, wheeled · 79.2% vs 74.7%, quadruped</div>
       </a>
-      <a class="os-card" href="{{ '/projects/1_project/' | relative_url }}">
+      <a class="os-card" href="{{ '/research/#rtw' | relative_url }}">
         <span class="big-num">02</span>
-        <span class="role-chip">CO-FIRST AUTHOR · IROS 2025</span>
+        <span class="role-chip">CO-FIRST AUTHOR WITH TONG XU · IROS 2025</span>
         <div class="card-title">Adaptive auxiliary rewards (RTW)</div>
         <div class="card-sub">teacher–student RL that adjusts auxiliary reward weights from learning history while keeping the primary objective fixed</div>
-        <div class="card-evidence">simulation: 3× faster to threshold · physical: 5/5 vs 2/5</div>
+        <div class="card-evidence">physical vehicle: 5 of 5 trials vs 2 of 5 for fixed expert-designed rewards</div>
       </a>
       <a class="os-card" href="{{ '/research/#lucid' | relative_url }}">
         <span class="big-num">03</span>
         <span class="role-chip">PREPRINT · 2026</span>
         <div class="card-title">Execution-informed domain randomization (LUCID)</div>
         <div class="card-sub">a frozen temporal encoder and bounded feedback scheduler pace simulation uncertainty for humanoid motion tracking</div>
-        <div class="card-evidence">G1 study, +40 ms added delay: 38/60 vs 23/60 completions</div>
+        <div class="card-evidence">physical G1, 40 ms added delay: 38 of 60 trials vs 23 of 60 for the same scheduler on filtered joint error</div>
       </a>
-      <a class="os-card" href="{{ '/projects/4_project/' | relative_url }}">
+      <a class="os-card" href="{{ '/#clutter' | relative_url }}">
         <span class="big-num">04</span>
         <span class="role-chip">THIRD AUTHOR · ARXIV 2026</span>
         <div class="card-title">Humanoid motion data + benchmarking (MTC)</div>
         <div class="card-sub">VR data collection, automatic retargeting, and benchmarks across 348 trajectories in 145 cluttered scenes</div>
       </a>
-      <a class="os-card" href="{{ '/projects/2_project/' | relative_url }}">
+      <a class="os-card" href="{{ '/research/#ddp' | relative_url }}">
         <span class="big-num">05</span>
         <span class="role-chip">COLLABORATIONS · IROS 2025 / ICRA 2026</span>
         <div class="card-title">Dynamics-aware navigation (DDP + ADP)</div>
@@ -1248,7 +1244,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
         <span class="gt-dim">"Start simple. Build competence. Master the complex." — every good curriculum</span>
         <div>&nbsp;</div>
         <div><span class="gt-prompt">$ </span><span class="gt-cmd">exit</span></div>
-        <span class="gt-output"><span class="gt-gold">[Process completed]</span> — <a href="{{ '/classic/' | relative_url }}">↩ open classic</a></span>
+        <span class="gt-output"><span class="gt-gold">[Process completed]</span> — <a href="{{ '/' | relative_url }}">↩ first page</a></span>
       </div>
       <div class="goodbye-footer">© 2026 Linji Wang · linji OS v1.0 · design inspired by <a href="https://hiesther.me" target="_blank" rel="noopener" style="color:inherit;">hiesther.me</a></div>
     </div>
@@ -1256,8 +1252,6 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
 </div>
 
 </main>
-
-{% include world_nav.liquid active='os' %}
 
 <script>
 (function() {
@@ -1314,7 +1308,7 @@ a.os-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px;
     { type: 'cmd', prompt: '$ ', text: 'cat about.md' },
     { type: 'output', prefix: '> ', text: 'AI robotics engineer · CS Ph.D. researcher @ George Mason' },
     { type: 'output', prefix: '  ', text: 'curriculum learning × reinforcement learning × embodied AI' },
-    { type: 'output', prefix: '  ', text: 'GACL first author · RTW co-first author @ IROS 2025' },
+    { type: 'output', prefix: '  ', text: 'GACL first author · RTW co-first author with Tong Xu @ IROS 2025' },
     { type: 'output', prefix: '  ', text: 'humanoid benchmarking · policy inference · MTC 2026' },
     { type: 'blank' },
     { type: 'cmd', prompt: '$ ', text: 'echo "robots that learn, one task at a time"' },

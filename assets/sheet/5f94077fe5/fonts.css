@@ -1,0 +1,4 @@
+@font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url("fonts/fraunces-600.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-weight: 400; font-display: swap; src: url("fonts/roboto-400.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-weight: 500 700; font-display: swap; src: url("fonts/roboto-500.woff2") format("woff2"); }
+@font-face { font-family: "Fira Code"; font-weight: 400; font-display: swap; src: url("fonts/fira-code-400.woff2") format("woff2"); }

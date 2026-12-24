@@ -43,7 +43,6 @@ nav: false
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/world-nav.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/embodied-loop.css' | relative_url }}">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -561,7 +560,7 @@ body {
   .toolbar-exit { white-space: nowrap; }
   .mobile-list {
     display: block;
-    padding: 62px 16px 128px; /* bottom clearance for the world pill */
+    padding: 62px 16px 48px;
     max-width: 480px;
     margin: 0 auto;
   }
@@ -596,7 +595,7 @@ body {
     <a href="https://scholar.google.com/citations?user=VURUgFMAAAAJ" target="_blank" rel="noopener">scholar</a>
     <a href="mailto:joewwang@outlook.com">email</a>
   </nav>
-  <a class="toolbar-exit" href="{{ '/os/' | relative_url }}">↩ OS</a>
+  <a class="toolbar-exit" href="{{ '/' | relative_url }}">↩ home</a>
 </div>
 
 <!-- tour nav: click = camera flies to the card -->
@@ -691,12 +690,12 @@ body {
         <img class="paper-fig" src="{{ '/assets/img/projects/gacl_framework.jpg' | relative_url }}" alt="GACL framework" loading="lazy">
         <p>A teacher generates training tasks from online learner performance, grounded in limited reference samples from the target task distribution. With Zifan Xu, Peter Stone, Xuesu Xiao.</p>
         <ul class="metrics">
-          <li>+6.8% success · wheeled navigation</li>
-          <li>+6.1% success · quadruped locomotion</li>
+          <li>simulation, wheeled: 81.9% success vs 76.7% for CLUTR</li>
+          <li>simulation, quadruped: 79.2% success vs 74.7% for CLUTR</li>
         </ul>
         <div class="card-links">
           <a href="https://arxiv.org/abs/2508.02988" target="_blank" rel="noopener">arXiv</a>
-          <a href="{{ '/projects/1_project/' | relative_url }}">project</a>
+          <a href="{{ '/research/#gacl' | relative_url }}">method and results</a>
         </div>
       </div>
     </div>
@@ -704,17 +703,17 @@ body {
     <div class="card card-paper" id="card-rtw" style="left:1380px; top:160px;">
       <div class="card-tag-strip yellow"></div>
       <div class="card-inner">
-        <div class="card-kicker">IROS 2025 · CO-FIRST AUTHOR</div>
+        <div class="card-kicker">IROS 2025 · CO-FIRST, WITH TONG XU</div>
         <h3>Reward Training Wheels</h3>
         <img class="paper-fig" src="{{ '/assets/img/projects/rtw_framework.jpg' | relative_url }}" alt="RTW framework" loading="lazy">
         <p>Auxiliary rewards that adapt as the robot learns — training wheels that fade away. With Tong Xu, Yuanjie Lu, Xuesu Xiao.</p>
         <ul class="metrics">
-          <li>simulation: +122.62% mobility · 3× faster to threshold</li>
-          <li>physical: 5/5 trials vs 2/5 baseline</li>
+          <li>physical vehicle: 5 of 5 trials vs 2 of 5 for fixed expert-designed rewards</li>
+          <li>simulation, off-road: 76.7% success vs 34.4% for fixed expert-designed rewards</li>
         </ul>
         <div class="card-links">
           <a href="https://arxiv.org/abs/2503.15724" target="_blank" rel="noopener">arXiv</a>
-          <a href="{{ '/projects/1_project/' | relative_url }}">project</a>
+          <a href="{{ '/research/#rtw' | relative_url }}">method and results</a>
         </div>
       </div>
     </div>
@@ -731,7 +730,7 @@ body {
         </ul>
         <div class="card-links">
           <a href="https://arxiv.org/abs/2503.20521" target="_blank" rel="noopener">arXiv</a>
-          <a href="{{ '/projects/2_project/' | relative_url }}">project</a>
+          <a href="{{ '/research/#ddp' | relative_url }}">paper entry</a>
         </div>
       </div>
     </div>
@@ -742,11 +741,11 @@ body {
         <div class="card-kicker">IEEE RA-L 2025</div>
         <h3>II-NVM: Normal Vector-Assisted Mapping</h3>
         <img class="paper-fig" src="{{ '/assets/img/projects/iinvm_system.jpg' | relative_url }}" alt="II-NVM system overview" loading="lazy">
-        <p>Surface-normal consistency fixes double-sided mapping of thin structures in SLAM. Led by Chengwei Zhao; I'm 5th of 7 authors.</p>
+        <p>Surface normals keep the two sides of walls and doors apart in the map. Led by Chengwei Zhao; I'm 5th of 7 authors.</p>
         <div class="card-links">
           <a href="https://arxiv.org/abs/2504.08204" target="_blank" rel="noopener">arXiv</a>
           <a href="https://github.com/chengwei0427/II-NVM" target="_blank" rel="noopener">code</a>
-          <a href="{{ '/projects/3_project/' | relative_url }}">project</a>
+          <a href="{{ '/research/#ii-nvm' | relative_url }}">paper entry</a>
         </div>
       </div>
     </div>
@@ -777,13 +776,13 @@ body {
     <div class="card card-skills" id="card-robots" style="left:520px; top:820px;">
       <div class="card-tag-strip yellow"></div>
       <div class="card-inner">
-        <div class="card-kicker">HARDWARE</div>
+        <div class="card-kicker">ROBOTS</div>
         <h3>Robot platforms</h3>
         <div class="chipset">
-          <span class="chip">🛞 wheeled UGV — constrained navigation</span>
-          <span class="chip">🐕 quadruped — confined 3D spaces</span>
-          <span class="chip">🏔️ off-road vehicle — vertical terrain</span>
-          <span class="chip gold">🤖 humanoid — MTC 2026</span>
+          <span class="chip">🛞 wheeled UGV — simulation, constrained navigation</span>
+          <span class="chip">🐕 quadruped — simulation, confined 3D spaces</span>
+          <span class="chip">🏔️ 1/10-scale off-road vehicle — simulation and physical</span>
+          <span class="chip gold">🤖 humanoid — motion retargeting, MTC 2026</span>
         </div>
       </div>
     </div>
@@ -807,7 +806,7 @@ body {
         </ul>
         <div class="card-links">
           <a href="https://arxiv.org/abs/2603.05993" target="_blank" rel="noopener">arXiv</a>
-          <a href="{{ '/projects/4_project/' | relative_url }}">project</a>
+          <a href="{{ '/#clutter' | relative_url }}">on the first page</a>
         </div>
       </div>
     </div>
@@ -821,7 +820,7 @@ body {
           <a href="mailto:joewwang@outlook.com">📮 joewwang@outlook.com</a>
           <a href="https://scholar.google.com/citations?user=VURUgFMAAAAJ" target="_blank" rel="noopener">🎓 Google Scholar</a>
           <a href="https://github.com/linjiw" target="_blank" rel="noopener">💻 github.com/linjiw</a>
-          <a href="{{ '/classic/' | relative_url }}">🏠 classic site</a>
+          <a href="{{ '/' | relative_url }}">🏠 first page</a>
         </div>
       </div>
     </div>
@@ -847,8 +846,6 @@ body {
 </div>
 
 <div class="hint-bar"><kbd>wheel</kbd> zoom · <kbd>drag</kbd> pan · <kbd>tour</kbd> guided camera</div>
-
-{% include world_nav.liquid active='canvas' %}
 
 <script>
 (function() {

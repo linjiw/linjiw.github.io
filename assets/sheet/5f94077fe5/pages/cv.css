@@ -1,0 +1,67 @@
+.s-page.s-cv-page { background: var(--desk); }
+.s-cv-page > .s-foot { max-width: 61.2rem; min-height: 0; padding: 0 0 2rem; color: var(--body); }
+.s-cv-get { display: flex; align-items: center; gap: 1.5rem; max-width: 61.2rem; margin: 1.5rem auto 1rem; font-size: 0.9375rem; line-height: 1.5rem; }
+.s-cv { width: 61.2em; min-height: 79.2em; margin: 0 auto 1.5rem; padding: 2.88em 4.464em 3.6em; background: var(--paper); font-size: 1rem; line-height: var(--s-cv-line, 1.275); font-variant-ligatures: none; outline: none; }
+.s-cv :is(b, strong) { font-weight: 500; color: var(--ink); }
+.s-cv-head { padding: 0.72em 0 0.85em; background: linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 0.3em) / 100% 1px no-repeat; color: var(--ink); }
+.s-cv-walks .s-cv-head { background:
+  url("../img/g1.webp") right 2.4em bottom 0.16em / 5.04em auto no-repeat,
+  url("../img/goal.webp") right 0 bottom 0.12em / 1.4em auto no-repeat,
+  linear-gradient(var(--blue), var(--blue)) right 0.7em bottom 0.27em / 2.2em 2px no-repeat,
+  linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 0.3em) / 100% 1px no-repeat; }
+.s-cv h1 { font: 600 2.5em/1.08 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.s-cv-title { font: 600 1.2em/1.34 var(--display); color: var(--blue); }
+.s-cv-reach > span { margin-right: 0.65em; }
+.s-cv-profile { padding: 0.3em 0 0.6em; color: var(--ink); }
+.s-cv-part { padding: 0.35em 0 0.45em; border-top: 1px solid var(--ink); }
+.s-cv-part:last-child { padding-bottom: 0; }
+.s-cv h2 { margin-bottom: 0.22em; font: 600 1.25em/1.22 var(--display); letter-spacing: -0.01em; color: var(--ink); }
+.s-cv h3 { font: inherit; }
+.s-cv-item + .s-cv-item, .s-cv-part > p + .s-cv-item { margin-top: 0.3em; }
+.s-cv-item + .s-cv-job { margin-top: 0.5em; }
+.s-cv-job > h3 { color: var(--ink); }
+.s-cv li { padding-left: 0.85em; background: linear-gradient(var(--small), var(--small)) 0.1em calc(0.5lh - 0.1em) / 0.25em 0.25em no-repeat; }
+.s-cv-ours b { color: var(--blue); }
+@media screen and (max-width: 63.1875em) {
+  .s-page.s-cv-page { background: var(--paper); }
+  .s-cv-get, .s-cv-page > .s-foot { margin-inline: 0; padding-inline: var(--s-edge); }
+  .s-cv { width: auto; min-height: 0; margin: 0 0 2.5rem; padding: 0.75rem var(--s-edge) 0; line-height: 1.5; }
+  .s-cv-walks .s-cv-reach { padding-right: 8.5em; }
+}
+@media screen and (max-width: 44.9375em) {
+  .s-cv { line-height: 1.625rem; }
+  .s-cv-get a:not(.s-button) { padding: 0.625rem 0; }
+  .s-cv-walks .s-cv-reach { padding-right: 0; }
+  .s-cv h1 { font-size: 2.125rem; }
+  .s-cv-title { max-width: 15em; margin: 0.25rem 0 0.5rem; }
+  .s-cv-reach > span { display: block; margin: 0; }
+  .s-cv-reach a { display: inline-block; padding: 0.5625rem 0; }
+  .s-cv-walks .s-cv-head { background-size: 7.5rem auto, 1.75rem auto, 2.5rem 2px, 100% 1px; background-position: right 2.75rem bottom 0.05rem, right 0 bottom 0.08rem, right 0.75rem bottom calc(0.3em - 1px), 0 calc(100% - 0.3em); }
+  .s-cv-profile { padding: 1rem 0; }
+  .s-cv-part { padding: 1.125rem 0 1.5rem; }
+  .s-cv h2 { font-size: 1.5rem; margin-bottom: 0.375rem; }
+  .s-cv-item + .s-cv-item, .s-cv-part > p + .s-cv-item { margin-top: 1rem; }
+  .s-cv-part > p + p, .s-cv li + li { margin-top: 0.375rem; }
+}
+@media print {
+  @page { size: 8.5in 11in; margin: 0.4in 0.62in 0.42in; }
+  .s-cv-get, .s-cv-page > .s-foot { display: none; }
+  .s-page.s-cv-page { background: none; }
+  .s-cv { width: auto; min-height: 0; margin: 0; padding: 0; background: none; font-size: var(--s-cv-size, 10pt); }
+  .s-cv a { text-decoration: none; }
+  .s-cv * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .s-cv-item, .s-cv-part > p { break-inside: avoid; }
+  .s-cv h2 { break-after: avoid; }
+  .s-cv-long .s-cv { page: long; }
+  .s-cv-long .s-cv-part > p + p { margin-top: 0.15em; }
+  .s-cv-long .s-cv-group:not(:first-of-type) { margin-top: 0.5em; }
+  .s-cv-airy .s-cv { line-height: 1.425; }
+  .s-cv-airy .s-cv-reach { padding-right: 8.5em; text-wrap: balance; }
+  .s-cv-airy .s-cv-part { padding: 0.55em 0 0.75em; }
+  .s-cv-airy .s-cv-item + .s-cv-item, .s-cv-airy .s-cv-part > p + .s-cv-item { margin-top: 0.55em; }
+  .s-cv-airy #papers { break-before: page; border-top: 0; }
+  .s-cv-airy #papers > p + p { margin-top: 0.4em; }
+  .s-cv-airy .s-cv-group:not(:first-of-type) { margin-top: 0.8em; }
+  @page long { margin: 0.6in 0.62in 0.42in; @top-right { content: "Linji Wang, page " counter(page); font: 400 9pt Roboto; color: #4a4a5a; padding-top: 0.2in; } }
+  @page long:first { margin-top: 0.4in; @top-right { content: none; } }
+}

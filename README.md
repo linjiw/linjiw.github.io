@@ -1,51 +1,45 @@
-# Linji Wang — AI robotics and robot learning portfolio
+# linjiw.github.io
 
-Personal research website for [Linji (Joey) Wang](https://linjiw.github.io/), a
-Computer Science Ph.D. researcher at George Mason University's RobotiXX Lab.
-The site focuses on curriculum learning, reinforcement learning, navigation,
-locomotion, and embodied AI.
+Website of [Linji (Joey) Wang](https://linjiw.github.io/), a Computer Science
+Ph.D. researcher at George Mason University's RobotiXX Lab who builds training
+methods that adapt to the robot.
 
-## Site views
+## Pages
 
-- `/` — playable resume, the front door
-- `/os/` — interactive **linji OS**
-- `/canvas/` — spatial research map
-- `/classic/` — conventional academic portfolio
-- `/publications/` — complete robotics publication list
-- `/projects/` — research and engineering project pages
-- `/cv/` — full web CV plus the one-page résumé PDF
+- `/`: a playable scene with a simulated G1, and the whole person below it
+- `/research/`: one idea, three methods, all papers
+- `/cv/`: the resume, also as [a one-page PDF](https://linjiw.github.io/assets/pdf/resume.pdf)
+  and [a two-page CV](https://linjiw.github.io/assets/pdf/cv.pdf)
+- `/os/` and `/canvas/`: earlier front pages
+- `/kimonav/` and `/research/program/`: research notebooks
+- `/assets/papers.bib`: the papers as BibTeX, without the LUCID preprint
 
-## Sources of truth
+Older addresses lead to the place that replaced them.
 
-- Publications: `_bibliography/papers.bib`
-- Web CV: `assets/json/resume.json`
-- Résumé PDF source: `resume.tex`
-- Classic biography: `_pages/about.md`
-- Front door: `_pages/arena.html` and `assets/arena/` (output of a separate build; do not edit)
-- linji OS: `_pages/os.html`
+## What is edited here, and what is not
 
-Quantitative research claims must be traceable to a paper or official result.
-See `CLAUDE.md` for the content and authorship rules.
+`index.html`, `404.html`, `research/`, `cv/`, the folders with redirects,
+`assets/arena/`, `assets/sheet/`, `assets/papers.bib` and the two resume PDFs are
+the output of a separate build. Do not edit them: they are copied in as a whole.
+
+Edited here: `_bibliography/papers.bib` (the source of every paper entry),
+`_pages/os.html`, `_pages/canvas.html`, the post in `_posts/`, and `_config.yml`.
+
+Every result on the site comes from a paper and stands beside its baseline.
+`CLAUDE.md` has the content and authorship rules.
 
 ## Local development
 
 ```bash
 bundle install
-bundle exec jekyll serve --livereload
-```
-
-Open `http://localhost:4000`. Before publishing, run:
-
-```bash
 JEKYLL_ENV=production bundle exec jekyll build
-pdflatex -output-directory=assets/pdf resume.tex
-pdflatex -output-directory=assets/pdf resume.tex
+bundle exec jekyll serve
 ```
 
-GitHub Actions deploys the site and rebuilds `assets/pdf/resume.pdf` from
-`resume.tex` on pushes to `main`.
+Open `http://localhost:4000`. GitHub Actions builds and deploys every push to `main`.
 
-## Theme
+## Theme and licenses
 
-Built with [Jekyll](https://jekyllrb.com/) and adapted from
-[al-folio](https://github.com/alshedivat/al-folio).
+The blog post uses [al-folio](https://github.com/alshedivat/al-folio) for
+[Jekyll](https://jekyllrb.com/). The licenses of the robot model, the 3D library
+and the fonts are linked from the foot of the front page.

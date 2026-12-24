@@ -6,23 +6,36 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [
-  {%- for page in site.pages -%}
-    {%- if page.permalink == '/classic/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
-  {%- endfor -%}
   {
-    id: "nav-{{ about_title | slugify }}",
-    title: "{{ about_title | truncatewords: 13 }}",
-    section: "Navigation",
-    handler: () => {
-      window.location.href = "{{ '/classic/' | relative_url }}";
-    },
-  },
-  {
-    id: "nav-arena",
-    title: "arena: walk a robot through the resume",
+    id: "nav-home",
+    title: "first page",
     section: "Navigation",
     handler: () => {
       window.location.href = "{{ '/' | relative_url }}";
+    },
+  },
+  {
+    id: "nav-research",
+    title: "research",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ '/research/' | relative_url }}";
+    },
+  },
+  {
+    id: "nav-papers",
+    title: "papers",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ '/research/#papers' | relative_url }}";
+    },
+  },
+  {
+    id: "nav-resume",
+    title: "resume",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ '/cv/' | relative_url }}";
     },
   },
   {
@@ -31,6 +44,14 @@ ninja.data = [
     section: "Navigation",
     handler: () => {
       window.location.href = "{{ '/os/' | relative_url }}";
+    },
+  },
+  {
+    id: "nav-canvas",
+    title: "research canvas",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "{{ '/canvas/' | relative_url }}";
     },
   },
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}

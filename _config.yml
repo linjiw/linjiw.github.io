@@ -49,7 +49,7 @@ repo_trophies:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: false # in-flow footer; the classic world switcher sits beneath it
+footer_fixed: false # in-flow footer
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
@@ -95,7 +95,7 @@ lsi: false # produce an index for related posts
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: true
@@ -144,13 +144,7 @@ newsletter:
 # Collections
 # -----------------------------------------------------------------------------
 
-collections:
-  news:
-    defaults:
-      layout: post
-    output: true
-  projects:
-    output: true
+collections: {}
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -196,7 +190,6 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
-  - resume.tex
   - vendor
 keep_files:
   - CNAME
@@ -219,10 +212,30 @@ plugins:
   - jekyll-toc
   - jemoji
 
-# Sitemap settings
+# Sitemap settings. The folders below hold only small pages that send an old address to its new one.
 defaults:
   - scope:
       path: "assets"
+    values:
+      sitemap: false
+  - scope:
+      path: "blog"
+    values:
+      sitemap: false
+  - scope:
+      path: "classic"
+    values:
+      sitemap: false
+  - scope:
+      path: "news"
+    values:
+      sitemap: false
+  - scope:
+      path: "projects"
+    values:
+      sitemap: false
+  - scope:
+      path: "publications"
     values:
       sitemap: false
 
@@ -235,8 +248,8 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # disable JS compression - uglifier doesn't support ES6
-  # Preserve published research data and its recorded byte hashes.
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/kimonav/*", "assets/research-program/*", "assets/arena/*", "lucid-review/*"]
+  # The output of the separate build and the published research data are served byte for byte.
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/kimonav/*", "assets/research-program/*", "assets/arena/*", "assets/sheet/*", "lucid-review/*"]
 
 # -----------------------------------------------------------------------------
 # Jekyll Archives
@@ -244,14 +257,11 @@ jekyll-minifier:
 
 jekyll-archives:
   posts:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    enabled: [] # one post, so no archives; their old addresses lead to it
     permalinks:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
-
-display_tags: ["open-source", "tools", "productivity"] # these tags will be displayed on the front page of your blog
-display_categories: ["projects"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -614,24 +624,3 @@ third_party_libraries:
       css: "https://cdn.jsdelivr.net/npm/venobox@{{version}}/dist/venobox.min.css"
       js: "https://cdn.jsdelivr.net/npm/venobox@{{version}}/dist/venobox.min.js"
     version: "2.1.8"
-
-# -----------------------------------------------------------------------------
-# Get external JSON data
-# -----------------------------------------------------------------------------
-
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
-
-jsonresume:
-  - basics
-  - skills
-  - work
-  - education
-  - publications
-  - projects
-  - awards
-  - volunteer
-  - languages
-  - interests
-  - references

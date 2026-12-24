@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Linji (Joey) Wang</title>
+<meta name="description" content="A better teacher for robot learning: GACL adapts tasks, Reward Training Wheels adapts auxiliary rewards, LUCID paces domain randomization. All papers with BibTeX.">
+<meta name="author" content="Linji Wang">
+<meta name="theme-color" content="#fcfbf8">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://linjiw.github.io/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linji (Joey) Wang">
+<meta property="og:title" content="Research | Linji (Joey) Wang">
+<meta property="og:description" content="A better teacher for robot learning: GACL adapts tasks, Reward Training Wheels adapts auxiliary rewards, LUCID paces domain randomization. All papers with BibTeX.">
+<meta property="og:url" content="https://linjiw.github.io/research/">
+<meta property="og:image" content="https://linjiw.github.io/assets/arena/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A simulated G1 humanoid robot stands on the printed resume of Linji (Joey) Wang.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://linjiw.github.io/research/","name":"Research | Linji (Joey) Wang","description":"A better teacher for robot learning: GACL adapts tasks, Reward Training Wheels adapts auxiliary rewards, LUCID paces domain randomization. All papers with BibTeX.","about":{"@type":"Person","@id":"https://linjiw.github.io/#linji","name":"Linji Wang","alternateName":"Linji (Joey) Wang","url":"https://linjiw.github.io/","email":"mailto:joewwang@outlook.com","jobTitle":"AI Robotics Engineer and Ph.D. Researcher","affiliation":{"@type":"CollegeOrUniversity","name":"George Mason University"},"sameAs":["https://scholar.google.com/citations?user=VURUgFMAAAAJ","https://github.com/linjiw","https://www.linkedin.com/in/linjiw","https://orcid.org/0009-0002-2255-3434"]}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fcfbf8'/%3E%3Ccircle cx='16' cy='8' r='4.4' fill='%23f4d758' stroke='%231a1a2e' stroke-width='1.2'/%3E%3Cpath d='M11 15h7v11h3v2H11v-2h3v-9h-3z' fill='%231a1a2e'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/sheet/5f94077fe5/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/sheet/5f94077fe5/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sheet/5f94077fe5/fonts.css">
+<link rel="stylesheet" href="/assets/sheet/5f94077fe5/sheet.css">
+<link rel="stylesheet" href="/assets/sheet/5f94077fe5/pages/research.css">
+</head>
+<body class="s-page">
+<a href="#main" class="s-skip">Skip to the text</a>
+<header class="s-bar"><div class="s-who"><a class="s-me" href="/">Linji (Joey) Wang</a><p class="s-role">AI robotics engineer and Ph.D. researcher, George Mason University</p></div><nav class="s-nav" aria-label="Main"><ul><li><a href="/research/" aria-current="page">Research</a></li><li><a href="/research/#papers">Papers</a></li><li><a href="/cv/">Resume</a></li><li><a href="mailto:joewwang@outlook.com">Email</a></li></ul></nav></header>
+<div class="s-sheet s-from-top"><div class="s-lane" aria-hidden="true"><div class="s-walker"></div><div class="s-goal"></div></div><main class="s-words" id="main" tabindex="-1"><div class="s-opening"><h1 class="s-title">A better teacher for robot learning.</h1><div class="s-stand" aria-hidden="true"></div><p class="s-lead">Robust policies need a training process that responds to the robot learning them. I study how a teacher can understand a student’s progress and execution, then adapt <a href="#gacl">tasks</a>, <a href="#rtw">rewards</a>, and <a href="#lucid">simulation conditions</a>.</p></div><div class="s-way" aria-hidden="true"></div>
+<section class="s-part" id="idea" aria-labelledby="idea-h"><h2 class="s-label" id="idea-h">One idea, three methods</h2><div class="s-full"><table class="r-idea"><thead><tr><th scope="col">Training reads</th><th scope="col">and changes</th><th scope="col">It holds on to the goal</th><th scope="col">Method</th></tr></thead><tbody><tr><th scope="row" data-head="Training reads">The learner’s performance history</th><td class="r-knob" data-head="and changes">Tasks</td><td data-head="It holds on to the goal">Alternates with samples from the target tasks</td><td data-head="Method"><a href="#gacl">GACL</a></td></tr><tr><th scope="row" data-head="Training reads">The learner’s reward history</th><td class="r-knob" data-head="and changes">Rewards</td><td data-head="It holds on to the goal">Leaves the main objective unchanged</td><td data-head="Method"><a href="#rtw">Reward Training Wheels</a></td></tr><tr><th scope="row" data-head="Training reads">The gap between commanded and measured joint motion</th><td class="r-knob" data-head="and changes">Randomization</td><td data-head="It holds on to the goal">Backs off when return stays low</td><td data-head="Method"><a href="#lucid">LUCID</a></td></tr></tbody></table></div></section>
+<div id="methods">
+<section class="s-method" id="gacl" aria-labelledby="gacl-h">
+<div class="s-pair"><p class="s-label">Tasks</p><div class="s-full"><h2 class="s-question" id="gacl-h">What should the robot practice next?</h2><p class="s-strong">GACL: Grounded Adaptive Curriculum Learning</p></div></div>
+<div class="s-pair"><p>Problem</p><div><p>Automatic curricula can drift away from the tasks a robot must solve.</p></div></div>
+<div class="s-pair"><p>Method</p><div><p>A PPO teacher chooses tasks from a VAE task representation and the learner’s performance history, and alternates them with samples from the target tasks.</p></div></div>
+<figure class="s-figure"><ol class="r-tasks"><li><img src="/assets/sheet/5f94077fe5/img/task-1.webp" width="500" height="375" alt="Simulation: a small wheeled robot in a corridor with a few posts." loading="lazy" decoding="async"><p class="s-caption">25% of training</p></li><li><img src="/assets/sheet/5f94077fe5/img/task-2.webp" width="500" height="375" alt="Simulation: more posts in the corridor." loading="lazy" decoding="async"><p class="s-caption">50%</p></li><li><img src="/assets/sheet/5f94077fe5/img/task-3.webp" width="500" height="375" alt="Simulation: many posts, the robot at the edge of them." loading="lazy" decoding="async"><p class="s-caption">75%</p></li><li><img src="/assets/sheet/5f94077fe5/img/task-4.webp" width="500" height="375" alt="Simulation: the corridor is full of posts." loading="lazy" decoding="async"><p class="s-caption">100%</p></li></ol><figcaption class="s-caption">Navigation tasks generated by GACL over training. From Fig. 4 of the paper.</figcaption></figure><div class="s-pair" id="evidence"><p>Results</p><div class="s-full"><div class="s-results"><div class="s-result" data-result="nav"><p class="s-where"><b>Simulation</b>, wheeled navigation</p><p class="s-say"><span class="s-ours">81.9%</span> success</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" d="M0 5h240"/><path class="s-us" stroke-width="10" d="M0 5h196.6"/><path class="s-rest" stroke-width="4" d="M0 16h240"/><path class="s-them" stroke-width="4" d="M0 16h184.1"/></svg><p class="s-base">vs 76.7% for CLUTR. <a href="https://arxiv.org/pdf/2508.02988#page=5" rel="noopener">Table II</a></p></div><div class="s-result" data-result="quad"><p class="s-where"><b>Simulation</b>, quadruped</p><p class="s-say"><span class="s-ours">79.2%</span> success</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" d="M0 5h240"/><path class="s-us" stroke-width="10" d="M0 5h190.1"/><path class="s-rest" stroke-width="4" d="M0 16h240"/><path class="s-them" stroke-width="4" d="M0 16h179.3"/></svg><p class="s-base">vs 74.7% for CLUTR. <a href="https://arxiv.org/pdf/2508.02988#page=5" rel="noopener">Table II</a></p></div></div><p class="s-note">CLUTR is an earlier automatic curriculum method.</p></div></div>
+<div class="s-pair"><p>My part</p><div><p>First author, with Zifan Xu, Peter Stone and Xuesu Xiao. Developed the VAE task representations, the <span class="s-nb">performance-history</span> conditioning and the grounded task sampling, for PPO in 128 parallel Isaac Gym environments.</p></div></div>
+<div class="s-pair"><p>Read</p><div><ul class="s-links"><li><span>IROS 2025</span></li><li><a href="https://arxiv.org/pdf/2508.02988" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2508.02988" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/IROS60139.2025.11246910" rel="noopener">DOI</a></li><li><a href="#gacl-paper">BibTeX</a></li></ul></div></div>
+</section>
+<section class="s-method" id="rtw" aria-labelledby="rtw-h">
+<div class="s-pair"><p class="s-label">Rewards</p><div class="s-full"><h2 class="s-question" id="rtw-h">Take the training wheels off.</h2><p class="s-strong">Reward Training Wheels: Adaptive Auxiliary Rewards</p></div></div>
+<div class="s-pair"><p>Problem</p><div><p>Hand-designed auxiliary rewards stay fixed while a robot’s needs change.</p></div></div>
+<div class="s-pair"><p>Method</p><div><p>A teacher adjusts their weights from the learner’s reward history and leaves the main objective unchanged.</p></div></div>
+<div class="r-spread"><figure class="s-figure"><img src="/assets/sheet/5f94077fe5/img/rtw.webp" width="1160" height="852" alt="Photo: the black 1/10-scale off-road vehicle climbs over large rocks." loading="lazy" decoding="async"><figcaption class="s-caption">The physical <span class="s-nb">1/10-scale</span> vehicle on the <span class="s-nb">off-road</span> test bed. From Fig. 5 of the paper.</figcaption></figure><div class="r-proof"><p class="s-strong">Results</p><div class="s-results"><div class="s-result" data-result="car"><p class="s-where"><b>Physical <span class="s-nb">1/10-scale</span> vehicle</b>, <span class="s-nb">off-road</span></p><p class="s-say"><span class="s-ours">5 of 5</span> trials</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" stroke-dasharray="13 3" d="M0 5h80"/><path class="s-us" stroke-width="10" stroke-dasharray="13 3" d="M0 5h80"/><path class="s-rest" stroke-width="4" stroke-dasharray="13 3" d="M0 16h80"/><path class="s-them" stroke-width="4" stroke-dasharray="13 3" d="M0 16h32"/></svg><p class="s-base">vs 2 of 5 for fixed <span class="s-nb">expert-designed</span> rewards. <a href="https://arxiv.org/pdf/2503.15724#page=6" rel="noopener">Table III</a></p></div><div class="s-result" data-result="offroad"><p class="s-where"><b>Simulation</b>, <span class="s-nb">off-road</span></p><p class="s-say"><span class="s-ours">76.7%</span> success</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" d="M0 5h240"/><path class="s-us" stroke-width="10" d="M0 5h184.1"/><path class="s-rest" stroke-width="4" d="M0 16h240"/><path class="s-them" stroke-width="4" d="M0 16h82.6"/></svg><p class="s-base">vs 34.4% for fixed <span class="s-nb">expert-designed</span> rewards. <a href="https://arxiv.org/pdf/2503.15724#page=5" rel="noopener">Table II</a></p></div></div></div></div>
+<div class="s-pair"><p>My part</p><div><p><span class="s-nb">Co-first</span> author with Tong Xu; with Yuanjie Lu and Xuesu Xiao. <span class="s-nb">Co-developed</span> the adaptive weighting of the auxiliary rewards.</p></div></div>
+<div class="s-pair"><p>Read</p><div><ul class="s-links"><li><span>IROS 2025</span></li><li><a href="https://arxiv.org/pdf/2503.15724" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2503.15724" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/IROS60139.2025.11247039" rel="noopener">DOI</a></li><li><a href="#rtw-paper">BibTeX</a></li></ul></div></div>
+</section>
+<section class="s-method" id="lucid" aria-labelledby="lucid-h">
+<div class="s-pair"><p class="s-label">Randomization</p><div class="s-full"><h2 class="s-question" id="lucid-h">How hard should training be?</h2><p class="s-strong">LUCID: paced domain randomization for humanoid tracking</p></div></div>
+<div class="s-pair"><p>Problem</p><div><p>Strong domain randomization helps <span class="s-nb">sim-to-real</span> transfer but can break early training.</p></div></div>
+<div class="s-pair"><p>Method</p><div><p>LUCID sets its strength from the gap between commanded and measured joint motion, read by a frozen temporal encoder.</p></div></div>
+<div class="r-spread r-tall"><figure class="s-figure"><img class="s-on-paper" src="/assets/sheet/5f94077fe5/img/lucid.webp" width="1100" height="1426" alt="Illustration: a simulated G1 in a long step, and a blue copy of it a little ahead." loading="lazy" decoding="async"><figcaption class="s-caption">Illustration, not data from the paper: one simulated walk drawn twice, the blue copy 60 ms ahead, as a command runs ahead of the robot.</figcaption></figure><div class="r-proof"><p class="s-strong">Results</p><table class="s-trials" data-trials="lucid"><caption>Physical G1, trials completed of 60</caption><tbody><tr><th scope="row">No added delay</th><td><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" stroke-dasharray="3 1" d="M0 5h240"/><path class="s-us" stroke-width="10" stroke-dasharray="3 1" d="M0 5h216"/><path class="s-rest" stroke-width="4" stroke-dasharray="3 1" d="M0 16h240"/><path class="s-them" stroke-width="4" stroke-dasharray="3 1" d="M0 16h204"/></svg></td><td><span class="s-ours">54</span> vs 51</td></tr><tr><th scope="row">20 ms added delay</th><td><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" stroke-dasharray="3 1" d="M0 5h240"/><path class="s-us" stroke-width="10" stroke-dasharray="3 1" d="M0 5h196"/><path class="s-rest" stroke-width="4" stroke-dasharray="3 1" d="M0 16h240"/><path class="s-them" stroke-width="4" stroke-dasharray="3 1" d="M0 16h156"/></svg></td><td><span class="s-ours">49</span> vs 39</td></tr><tr><th scope="row">40 ms added delay</th><td><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" stroke-dasharray="3 1" d="M0 5h240"/><path class="s-us" stroke-width="10" stroke-dasharray="3 1" d="M0 5h152"/><path class="s-rest" stroke-width="4" stroke-dasharray="3 1" d="M0 16h240"/><path class="s-them" stroke-width="4" stroke-dasharray="3 1" d="M0 16h92"/></svg></td><td><span class="s-ours">38</span> vs 23</td></tr><tr><th scope="row">2 kg payload</th><td><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" stroke-dasharray="3 1" d="M0 5h240"/><path class="s-us" stroke-width="10" stroke-dasharray="3 1" d="M0 5h192"/><path class="s-rest" stroke-width="4" stroke-dasharray="3 1" d="M0 16h240"/><path class="s-them" stroke-width="4" stroke-dasharray="3 1" d="M0 16h168"/></svg></td><td><span class="s-ours">48</span> vs 42</td></tr></tbody></table><p class="s-base">vs the same scheduler on filtered joint error. Each mark is one trial. <a href="/assets/pdf/lucid-preprint.pdf#page=7">Table VII</a></p><div class="s-results"><div class="s-result" data-result="full"><p class="s-where"><b>Simulation</b>, full randomization</p><p class="s-say"><span class="s-ours">88.9%</span> completion</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" d="M0 5h240"/><path class="s-us" stroke-width="10" d="M0 5h213.4"/><path class="s-rest" stroke-width="4" d="M0 16h240"/><path class="s-them" stroke-width="4" d="M0 16h191.5"/></svg><p class="s-base">vs 79.8% for DORAEMON. <a href="/assets/pdf/lucid-preprint.pdf#page=6">Table III</a></p></div><div class="s-result" data-result="delay"><p class="s-where"><b>Simulation</b>, unseen 60 ms delay</p><p class="s-say"><span class="s-ours">73.8%</span> completion</p><svg class="s-marks" viewBox="0 0 240 18" width="240" height="18" shape-rendering="crispEdges" aria-hidden="true"><path class="s-rest" stroke-width="10" d="M0 5h240"/><path class="s-us" stroke-width="10" d="M0 5h177.1"/><path class="s-rest" stroke-width="4" d="M0 16h240"/><path class="s-them" stroke-width="4" d="M0 16h131"/></svg><p class="s-base">vs 54.6% for DORAEMON. <a href="/assets/pdf/lucid-preprint.pdf#page=6">Table III</a></p></div></div><p class="s-note">DORAEMON is an earlier curriculum method for domain randomization.</p></div></div>
+<div class="s-pair"><p>Status</p><div><p>Preprint, 2026. Author list withheld.</p></div></div>
+<div class="s-pair"><p>Read</p><div><ul class="s-links"><li><a href="/assets/pdf/lucid-preprint.pdf">Preprint (PDF)</a></li></ul></div></div>
+</section>
+</div>
+<section class="s-method" id="papers" aria-labelledby="papers-h">
+<div class="s-pair"><h2 class="s-label" id="papers-h">Papers</h2><ul class="s-links r-all"><li><a href="/assets/papers.bib">All entries (.bib)</a></li><li><a href="/assets/pdf/cv.pdf">CV, two pages (PDF)</a></li><li><a href="https://scholar.google.com/citations?user=VURUgFMAAAAJ" rel="noopener">Google Scholar</a></li></ul></div>
+<div class="s-pair r-group"><h3 class="s-strong">First and <span class="s-nb">co-first</span> author</h3><div><article class="r-paper" id="gacl-paper"><h4 class="r-title">GACL: Grounded Adaptive Curriculum Learning with Active Task and Performance Monitoring</h4>
+<p><span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb">Zifan Xu</span>, <span class="s-nb"><a href="https://www.cs.utexas.edu/~pstone/" rel="noopener">Peter Stone</a></span> and <span class="s-nb"><a href="https://people.cs.gmu.edu/~xiao/" rel="noopener">Xuesu Xiao</a></span>. <span class="s-nb">IROS 2025.</span></p>
+<p class="r-line">A teacher creates tasks that fit the robot’s current ability and grounds them in the target tasks.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2508.02988" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2508.02988" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/IROS60139.2025.11246910" rel="noopener">DOI</a></li></ul><details><summary>BibTeX</summary><pre>@inproceedings{wang2025gacl,
+  title = {GACL: Grounded Adaptive Curriculum Learning with Active Task and Performance Monitoring},
+  author = {Wang, Linji and Xu, Zifan and Stone, Peter and Xiao, Xuesu},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages = {591--596},
+  year = {2025},
+  doi = {10.1109/IROS60139.2025.11246910}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of GACL">Copy</button></div></article>
+<article class="r-paper" id="rtw-paper"><h4 class="r-title">Reward Training Wheels: Adaptive Auxiliary Rewards for Robotics Reinforcement Learning</h4>
+<p><span class="s-nb"><b>Linji Wang</b>*</span>, <span class="s-nb">Tong Xu*</span>, <span class="s-nb">Yuanjie Lu</span> and <span class="s-nb"><a href="https://people.cs.gmu.edu/~xiao/" rel="noopener">Xuesu Xiao</a></span>. <span class="s-nb">IROS 2025.</span> <span class="s-nb">* Equal contribution</span></p>
+<p class="r-line">A teacher adapts auxiliary reward weights while the main objective stays the same.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2503.15724" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2503.15724" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/IROS60139.2025.11247039" rel="noopener">DOI</a></li></ul><details><summary>BibTeX</summary><pre>@inproceedings{wang2025reward,
+  title = {Reward Training Wheels: Adaptive Auxiliary Rewards for Robotics Reinforcement Learning},
+  author = {Wang, Linji and Xu, Tong and Lu, Yuanjie and Xiao, Xuesu},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages = {15262--15267},
+  year = {2025},
+  doi = {10.1109/IROS60139.2025.11247039},
+  note = {Linji Wang and Tong Xu contributed equally}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of Reward Training Wheels">Copy</button></div></article></div></div>
+<div class="s-pair r-group"><h3 class="s-strong">Preprint</h3><div><article class="r-paper" id="lucid-paper"><h4 class="r-title">LUCID: <span class="s-nb">Latent-Understanding</span> Curriculum for Informed Domain Randomization in Humanoid Motion Tracking</h4>
+<p>Author list withheld. <span class="s-nb">Preprint, 2026.</span></p>
+<p class="r-line">Paces domain randomization by the gap between commanded and measured joint motion.</p>
+<div class="r-get"><ul class="s-links"><li><a href="/assets/pdf/lucid-preprint.pdf">PDF</a></li></ul></div></article></div></div>
+<div class="s-pair r-group"><h3 class="s-strong">Co-author</h3><div><article class="r-paper" id="mtc"><h4 class="r-title">Moving Through Clutter: Scaling Data Collection and Benchmarking for 3D <span class="s-nb">Scene-Aware</span> Humanoid Locomotion via Virtual Reality</h4>
+<p><span class="s-nb">Beichen Wang</span>, <span class="s-nb">Yuanjie Lu</span>, <span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb">Liuchuan Yu</span> and <span class="s-nb"><a href="https://people.cs.gmu.edu/~xiao/" rel="noopener">Xuesu Xiao</a></span>. <span class="s-nb">arXiv 2026.</span></p>
+<p class="r-line">Human motion captured in VR and retargeted to a humanoid: 348 trajectories, 145 scenes.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2603.05993" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2603.05993" rel="noopener">arXiv</a></li></ul><details><summary>BibTeX</summary><pre>@article{wang2026moving,
+  title = {Moving Through Clutter: Scaling Data Collection and Benchmarking for 3D Scene-Aware Humanoid Locomotion via Virtual Reality},
+  author = {Wang, Beichen and Lu, Yuanjie and Wang, Linji and Yu, Liuchuan and Xiao, Xuesu},
+  journal = {arXiv preprint arXiv:2603.05993},
+  year = {2026}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of Moving Through Clutter">Copy</button></div></article>
+<article class="r-paper" id="adp"><h4 class="r-title">Adaptive Dynamics Planning for Robot Navigation</h4>
+<p><span class="s-nb">Yuanjie Lu</span>, <span class="s-nb">Mingyang Mao</span>, <span class="s-nb">Tong Xu</span>, <span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb">Xiaomin Lin</span> and <span class="s-nb"><a href="https://people.cs.gmu.edu/~xiao/" rel="noopener">Xuesu Xiao</a></span>. <span class="s-nb">ICRA 2026.</span></p>
+<p class="r-line">Learns to adapt the robot dynamics fidelity of a planner to the complexity of the environment.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2510.05330" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2510.05330" rel="noopener">arXiv</a></li></ul><details><summary>BibTeX</summary><pre>@inproceedings{lu2026adaptive,
+  title = {Adaptive Dynamics Planning for Robot Navigation},
+  author = {Lu, Yuanjie and Mao, Mingyang and Xu, Tong and Wang, Linji and Lin, Xiaomin and Xiao, Xuesu},
+  booktitle = {2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  year = {2026}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of Adaptive Dynamics Planning for Robot Navigation">Copy</button></div></article>
+<article class="r-paper" id="ddp"><h4 class="r-title">Decremental Dynamics Planning for Robot Navigation</h4>
+<p><span class="s-nb">Yuanjie Lu</span>, <span class="s-nb">Tong Xu</span>, <span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb"><a href="https://www.robots.ox.ac.uk/~nickh/" rel="noopener">Nick Hawes</a></span> and <span class="s-nb"><a href="https://people.cs.gmu.edu/~xiao/" rel="noopener">Xuesu Xiao</a></span>. <span class="s-nb">IROS 2025.</span></p>
+<p class="r-line">Plans one trajectory with dynamics fidelity that decreases along the horizon. 2nd place for the team in both phases of the 2025 BARN Challenge.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2503.20521" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2503.20521" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/IROS60139.2025.11246580" rel="noopener">DOI</a></li></ul><details><summary>BibTeX</summary><pre>@inproceedings{lu2025decremental,
+  title = {Decremental Dynamics Planning for Robot Navigation},
+  author = {Lu, Yuanjie and Xu, Tong and Wang, Linji and Hawes, Nick and Xiao, Xuesu},
+  booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  pages = {4559--4565},
+  year = {2025},
+  doi = {10.1109/IROS60139.2025.11246580}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of Decremental Dynamics Planning for Robot Navigation">Copy</button></div></article>
+<article class="r-paper" id="colormap-vio"><h4 class="r-title"><span class="s-nb">ColorMap-VIO</span>: A <span class="s-nb">Drift-Free</span> <span class="s-nb">Visual-Inertial</span> Odometry in a Prior Colored Point Cloud Map</h4>
+<p><span class="s-nb">Jie Xu</span>, <span class="s-nb">Xuanxuan Zhang</span>, <span class="s-nb">Yongxin Ma</span>, <span class="s-nb">Yixuan Li</span>, <span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb">Xinhang Xu</span>, <span class="s-nb">Shenghai Yuan</span> and <span class="s-nb">Lihua Xie</span>. <span class="s-nb">IEEE RA-L 2026.</span></p>
+<p class="r-line">Drift-bounded visual-inertial localization in a prior colored point cloud map.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://doi.org/10.1109/LRA.2025.3643289" rel="noopener">DOI</a></li></ul><details><summary>BibTeX</summary><pre>@article{xu2026colormap,
+  title = &#123;{ColorMap-VIO}: A Drift-Free Visual-Inertial Odometry in a Prior Colored Point Cloud Map},
+  author = {Xu, Jie and Zhang, Xuanxuan and Ma, Yongxin and Li, Yixuan and Wang, Linji and Xu, Xinhang and Yuan, Shenghai and Xie, Lihua},
+  journal = {IEEE Robotics and Automation Letters},
+  volume = {11},
+  number = {2},
+  pages = {1570--1577},
+  year = {2026},
+  doi = {10.1109/LRA.2025.3643289}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of ColorMap-VIO">Copy</button></div></article>
+<article class="r-paper" id="ii-nvm"><h4 class="r-title"><span class="s-nb">II-NVM</span>: Enhancing Map Accuracy and Consistency with Normal <span class="s-nb">Vector-Assisted</span> Mapping</h4>
+<p><span class="s-nb">Chengwei Zhao</span>, <span class="s-nb">Yixuan Li</span>, <span class="s-nb">Yina Jian</span>, <span class="s-nb">Jie Xu</span>, <span class="s-nb"><b>Linji Wang</b></span>, <span class="s-nb">Yongxin Ma</span> and <span class="s-nb">Xinglai Jin</span>. <span class="s-nb">IEEE RA-L 2025.</span></p>
+<p class="r-line">Surface normals keep the two sides of walls and doors apart in the map.</p>
+<div class="r-get"><ul class="s-links"><li><a href="https://arxiv.org/pdf/2504.08204" rel="noopener">PDF</a></li><li><a href="https://arxiv.org/abs/2504.08204" rel="noopener">arXiv</a></li><li><a href="https://doi.org/10.1109/LRA.2025.3561568" rel="noopener">DOI</a></li><li><a href="https://github.com/chengwei0427/II-NVM" rel="noopener">Code</a></li></ul><details><summary>BibTeX</summary><pre>@article{zhao2025ii,
+  title = {II-NVM: Enhancing Map Accuracy and Consistency with Normal Vector-Assisted Mapping},
+  author = {Zhao, Chengwei and Li, Yixuan and Jian, Yina and Xu, Jie and Wang, Linji and Ma, Yongxin and Jin, Xinglai},
+  journal = {IEEE Robotics and Automation Letters},
+  volume = {10},
+  number = {6},
+  pages = {5465--5472},
+  year = {2025},
+  doi = {10.1109/LRA.2025.3561568}
+}</pre></details><button class="r-copy" type="button" hidden aria-label="Copy the BibTeX entry of II-NVM">Copy</button></div></article></div></div>
+<p class="r-said" role="status"></p>
+</section>
+<section class="s-method" id="talks" aria-labelledby="talks-h">
+<div class="s-pair"><h2 class="s-label" id="talks-h">Talk and teaching</h2><div class="r-talks"><h3 class="s-strong">Talk</h3><ul><li><span>2025</span> <span>Presented GACL and Reward Training Wheels. IROS 2025, Hangzhou</span></li></ul><h3 class="s-strong">Teaching assistant</h3><ul><li><span>Fall 2023</span> <span>Introduction to Programming. George Mason University</span></li><li><span>Fall 2022</span> <span>Artificial Intelligence and Machine Learning. Carnegie Mellon University</span></li><li><span>Fall 2020</span> <span>System Dynamics, Fluid Dynamics, Engineering Models. University of Cincinnati</span></li></ul></div></div>
+</section>
+<section class="s-hello" id="contact" aria-labelledby="contact-h"><h2 class="s-title" id="contact-h">Say hello.</h2><p class="s-mail"><a href="mailto:joewwang@outlook.com">joewwang@outlook.com</a></p><p class="s-open">Open to AI robotics engineering opportunities and research collaborations.</p><ul class="s-links"><li><a href="/assets/pdf/resume.pdf">Resume (PDF)</a></li><li><a href="/assets/pdf/cv.pdf">CV, two pages (PDF)</a></li><li><a href="https://www.linkedin.com/in/linjiw" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/linjiw" rel="noopener">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=VURUgFMAAAAJ" rel="noopener">Google Scholar</a></li></ul><div class="s-arrived" aria-hidden="true"></div></section></main></div>
+<footer class="s-foot"><p>The robot is a render of the Unitree G1; its walk was recorded in simulation.<br><a href="/assets/sheet/5f94077fe5/LICENSES.txt">Licenses</a></p></footer>
+<script>for (const b of document.querySelectorAll('.r-copy')) {
+  const d = b.previousElementSibling, entry = d.querySelector('pre'), said = document.querySelector('.r-said'); let t; b.hidden = false;
+  b.onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(entry.textContent); } catch { d.open = true; getSelection().selectAllChildren(entry); ok = document.execCommand('copy'); }
+    b.textContent = ok ? 'Copied' : 'Selected'; said.textContent = ok ? 'BibTeX entry copied' : 'BibTeX entry selected, copy it with your keyboard';
+    clearTimeout(t); t = setTimeout(() => { b.textContent = 'Copy'; said.textContent = ''; }, 2500);
+  };
+}</script>
+</body>
+</html>
